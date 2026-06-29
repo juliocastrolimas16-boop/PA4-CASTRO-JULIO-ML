@@ -1,0 +1,607 @@
+<!--
+  URL de inspiración: https://www.ibm.com/mx-es/products/ai-coding-agent?lnk=flatitem
+  Tema: Machine Learning en la Medicina
+  Integrante: Julio Alejandro Castro Limas
+  Carrera: Ciencia de Datos
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Machine Learning en la Medicina | ML-PA4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      color: #161616;
+      background: #f4f4f4;
+      line-height: 1.5;
+    }
+    a { text-decoration: none; color: #0f62fe; }
+    a:hover { text-decoration: underline; }
+
+    /* Header */
+    .header {
+      background: #161616;
+      color: #fff;
+      padding: 0 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .header-logo {
+      font-weight: 600;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+    }
+    .header-logo svg { width: 28px; height: 28px; fill: #fff; }
+    .header-nav { display: flex; gap: 24px; }
+    .header-nav a {
+      color: #c6c6c6;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .header-nav a:hover { color: #fff; text-decoration: none; }
+    .header-cta {
+      background: #0f62fe;
+      color: #fff;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 0;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .header-cta:hover { background: #0043ce; }
+
+    /* Promo banner */
+    .promo {
+      background: #262626;
+      color: #fff;
+      text-align: center;
+      padding: 12px 16px;
+      font-size: 0.875rem;
+    }
+    .promo a { color: #78a9ff; font-weight: 500; }
+
+    /* Student banner */
+    .student-bar {
+      background: #0f62fe;
+      color: #fff;
+      text-align: center;
+      padding: 14px 16px;
+      font-weight: 500;
+      font-size: 1rem;
+    }
+    .student-bar small {
+      display: block;
+      font-weight: 300;
+      font-size: 0.8rem;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+
+    /* Hero / Banner */
+    .hero {
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      background: #161616;
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(22,22,22,0.85) 0%, rgba(22,22,22,0.4) 50%, rgba(22,22,22,0.85) 100%),
+        url('https://images.pexels.com/photos/5206922/pexels-photo-5206922.jpeg?auto=compress&cs=tinysrgb&w=1260&dpr=1') center/cover no-repeat;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 80% 40%, rgba(15,98,254,0.25) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 50% at 20% 60%, rgba(138,63,252,0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 100px 16px;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+    .hero-breadcrumb {
+      font-size: 0.75rem;
+      color: #8d8d8d;
+      margin-bottom: 24px;
+    }
+    .hero-breadcrumb a { color: #c6c6c6; }
+    .hero-breadcrumb span { color: #8d8d8d; }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #78a9ff;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.75rem);
+      font-weight: 600;
+      line-height: 1.15;
+      max-width: 720px;
+      margin-bottom: 24px;
+    }
+    .hero p {
+      font-size: 1.125rem;
+      color: #c6c6c6;
+      max-width: 640px;
+      margin-bottom: 32px;
+    }
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: #0f62fe;
+      color: #fff;
+      border: none;
+      padding: 14px 32px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: #0043ce; }
+    .btn-secondary {
+      background: transparent;
+      color: #fff;
+      border: 1px solid #fff;
+      padding: 14px 32px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+    /* Section common */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 16px;
+    }
+    .section-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #0f62fe;
+      margin-bottom: 8px;
+    }
+    .section h2 {
+      font-size: clamp(1.75rem, 3vw, 2.75rem);
+      font-weight: 600;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .section > p {
+      font-size: 1.125rem;
+      color: #525252;
+      max-width: 720px;
+      margin-bottom: 48px;
+    }
+
+    /* 50/50 content row */
+    .row-5050 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      margin-bottom: 80px;
+    }
+    .row-5050:last-child { margin-bottom: 0; }
+    .row-5050.reverse { direction: rtl; }
+    .row-5050.reverse > * { direction: ltr; }
+    .row-5050 h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .row-5050 p { color: #525252; margin-bottom: 16px; }
+    .row-5050 .stat {
+      display: inline-block;
+      background: #e0e0e0;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+    .row-5050 .stat-value {
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: #0f62fe;
+      line-height: 1;
+    }
+    .visual-img {
+      background: linear-gradient(135deg, #d0e2ff, #e8daff);
+      border-radius: 0;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .visual-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .visual-img .fallback {
+      position: absolute;
+      font-size: 3rem;
+      color: #0f62fe;
+      display: none;
+    }
+    .visual-img img[src=""],
+    .visual-img img:not([src]) { display: none; }
+    .visual-img img:not([src]) ~ .fallback,
+    .visual-img img[src=""] ~ .fallback { display: flex; }
+
+    /* Cards grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #fff;
+      padding: 32px 24px;
+      transition: box-shadow 0.2s;
+      cursor: default;
+      border-top: 3px solid #0f62fe;
+    }
+    .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+    .card-icon { font-size: 2rem; margin-bottom: 16px; display: block; }
+    .card h4 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 0.875rem;
+      color: #525252;
+    }
+
+    /* Stats row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      text-align: center;
+      padding: 48px 0;
+    }
+    .stats-row .num {
+      font-size: 3rem;
+      font-weight: 300;
+      color: #0f62fe;
+    }
+    .stats-row .label {
+      font-size: 0.875rem;
+      color: #525252;
+      margin-top: 4px;
+    }
+
+    /* Footer */
+    .footer {
+      background: #161616;
+      color: #c6c6c6;
+      padding: 48px 16px 24px;
+      margin-top: 80px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 32px;
+    }
+    .footer h5 { color: #fff; font-weight: 600; margin-bottom: 12px; font-size: 0.875rem; }
+    .footer a { display: block; color: #c6c6c6; font-size: 0.8rem; margin-bottom: 6px; }
+    .footer a:hover { color: #fff; }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 32px auto 0;
+      padding-top: 16px;
+      border-top: 1px solid #393939;
+      font-size: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .header-nav { display: none; }
+      .hero { min-height: 300px; }
+      .hero-inner { padding: 60px 16px; }
+      .row-5050 { grid-template-columns: 1fr; gap: 32px; }
+      .row-5050.reverse { direction: ltr; }
+      .stats-row { grid-template-columns: 1fr; gap: 24px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="header-logo">
+        <svg viewBox="0 0 32 32"><path d="M16 2A14 14 0 1029.9 18H22.1A6.2 6.2 0 1116 9.9V2z"/><path d="M16 2v7.9A6.2 6.2 0 1122.1 16h7.8A14 14 0 0016 2z"/></svg>
+        ML en Medicina
+      </a>
+      <nav class="header-nav">
+        <a href="#aplicaciones">Aplicaciones</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#video">Video</a>
+        <a href="#investigacion">Investigación</a>
+        <a href="#inspiracion">Inspiración</a>
+      </nav>
+      <a class="header-cta" style="color:#fff; text-decoration:none;" href="#inspiracion">Saber más</a>
+    </div>
+  </header>
+
+  <!-- Promo -->
+  <div class="promo">
+    Machine Learning está transformando la medicina. <a href="#aplicaciones">Conoce cómo →</a>
+  </div>
+
+  <!-- Student info -->
+  <div class="student-bar">
+    Julio Alejandro Castro Limas
+    <small>Ciencia de Datos — Machine Learning en la Medicina</small>
+  </div>
+
+  <!-- Inspiration / URL -->
+  <div style="background:#fff;padding:24px 16px;border-bottom:3px solid #0f62fe;" id="inspiracion">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div style="font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#0f62fe;margin-bottom:4px;">Inspiración</div>
+      <h2 style="font-size:1.25rem;font-weight:600;margin-bottom:6px;">Página web de referencia</h2>
+      <p style="font-size:0.875rem;color:#525252;margin-bottom:10px;">
+        Esta página fue inspirada en el diseño de IBM para su agente de programación de IA.
+        Puedes consultar la referencia aquí:
+      </p>
+      <p style="word-break:break-all;font-family:'IBM Plex Mono',monospace;font-size:0.8rem;background:#f4f4f4;padding:12px;border-left:4px solid #0f62fe;margin:0;">
+        <a href="https://www.ibm.com/mx-es/products/ai-coding-agent?lnk=flatitem" target="_blank" rel="noopener">
+          https://www.ibm.com/mx-es/products/ai-coding-agent?lnk=flatitem
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Hero / Banner -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <div class="hero-breadcrumb">
+        <a href="#">Inicio</a> / <a href="#">Temas</a> / <span>Machine Learning en la Medicina</span>
+      </div>
+      <div class="hero-eyebrow">Inteligencia Artificial · Salud</div>
+      <h1>Machine Learning en la Medicina</h1>
+      <p>
+        Descubre cómo los algoritmos de aprendizaje automático están revolucionando
+        el diagnóstico, tratamiento y prevención de enfermedades, salvando vidas
+        y mejorando la calidad de la atención médica.
+      </p>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="document.getElementById('aplicaciones').scrollIntoView({behavior:'smooth'})">Ver aplicaciones</button>
+        <button class="btn-secondary" onclick="document.getElementById('investigacion').scrollIntoView({behavior:'smooth'})">Saber más</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="section">
+    <div class="stats-row">
+      <div><div class="num">87%</div><div class="label">Precisión en diagnóstico por imagen</div></div>
+      <div><div class="num">40%</div><div class="label">Reducción de errores médicos</div></div>
+      <div><div class="num">300M</div><div class="label">Pacientes impactados globalmente</div></div>
+    </div>
+  </div>
+
+  <!-- 50/50 sections -->
+  <div class="section" id="aplicaciones">
+    <div class="section-eyebrow">Aplicaciones</div>
+    <h2>Transformando la atención médica con IA</h2>
+    <p>
+      Desde el diagnóstico temprano hasta la medicina personalizada, el Machine Learning
+      está redefiniendo cada etapa del cuidado de la salud.
+    </p>
+
+    <div class="row-5050">
+      <div>
+        <div class="stat">Diagnóstico</div>
+        <h3>Diagnóstico por imagen asistido por IA</h3>
+        <p>
+          Algoritmos de deep learning analizan radiografías, resonancias magnéticas y
+          tomografías con una precisión que supera el 87%, detectando tumores, fracturas
+          y anomalías en etapas tempranas.
+        </p>
+        <div class="stat-value">40%</div>
+        <p style="font-size:0.875rem;color:#525252;">más detección temprana de cáncer de pulmón</p>
+        <br>
+        <a href="#">Explorar investigación →</a>
+      </div>
+      <div class="visual-img">
+        <img src="https://images.pexels.com/photos/7579819/pexels-photo-7579819.jpeg?auto=compress&cs=tinysrgb&w=700&dpr=1" alt="Diagnóstico por imagen con IA" loading="lazy" onerror="this.style.display='none'">
+        <span class="fallback">🫁</span>
+      </div>
+    </div>
+
+    <div class="row-5050 reverse">
+      <div>
+        <div class="stat">Personalización</div>
+        <h3>Medicina personalizada y predictiva</h3>
+        <p>
+          Modelos de ML analizan el perfil genómico de cada paciente para recomendar
+          tratamientos específicos, minimizando efectos secundarios y maximizando
+          la eficacia terapéutica.
+        </p>
+        <a href="#">Ver casos de éxito →</a>
+      </div>
+      <div class="visual-img">
+        <img src="https://images.pexels.com/photos/8940473/pexels-photo-8940473.jpeg?auto=compress&cs=tinysrgb&w=700&dpr=1" alt="Medicina personalizada con genómica" loading="lazy" onerror="this.style.display='none'">
+        <span class="fallback">🧬</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cards -->
+  <div style="background:#fff;padding:80px 0;" id="beneficios">
+    <div class="section">
+      <div class="section-eyebrow">Beneficios</div>
+      <h2>Impacto del Machine Learning en la salud</h2>
+      <p>
+        La integración de la IA en la medicina no solo mejora resultados clínicos,
+        sino que también optimiza recursos y reduce costos operativos.
+      </p>
+      <div class="card-grid">
+        <div class="card">
+          <span class="card-icon">🩺</span>
+          <h4>Diagnósticos más precisos</h4>
+          <p>Reducción de falsos positivos y negativos mediante análisis automatizado de imágenes y datos clínicos.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">💊</span>
+          <h4>Descubrimiento de fármacos</h4>
+          <p>Modelos generativos y predictivos aceleran la identificación de nuevos compuestos terapéuticos.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">📊</span>
+          <h4>Análisis predictivo</h4>
+          <p>Anticipación de brotes epidémicos, reingresos hospitalarios y deterioro del paciente en UCI.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🤖</span>
+          <h4>Asistencia quirúrgica</h4>
+          <p>Robots guiados por ML asisten a cirujanos con precisión submillimétrica en procedimientos complejos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Research / Case study -->
+  <div class="section" id="investigacion">
+    <div class="section-eyebrow">Investigación destacada</div>
+    <h2>Caso de estudio: detección temprana de retinopatía diabética</h2>
+    <p>
+      Un modelo de red neuronal convolucional entrenado con más de 120,000 imágenes de retina
+      logró una sensibilidad del 96.1% en la detección de retinopatía diabética, superando
+      el desempeño promedio de especialistas humanos.
+    </p>
+    <div class="row-5050">
+      <div>
+        <div class="stat-value">96.1%</div>
+        <p style="font-size:0.875rem;color:#525252;">Sensibilidad del modelo</p>
+        <div class="stat-value">2.5M</div>
+        <p style="font-size:0.875rem;color:#525252;">Pacientes evaluados en programa piloto</p>
+        <div class="stat-value">60%</div>
+        <p style="font-size:0.875rem;color:#525252;">Reducción en tiempo de diagnóstico</p>
+      </div>
+      <div class="visual-img">
+        <img src="https://images.pexels.com/photos/5752263/pexels-photo-5752263.jpeg?auto=compress&cs=tinysrgb&w=700&dpr=1" alt="Examen de retina con IA" loading="lazy" onerror="this.style.display='none'">
+        <span class="fallback">👁️</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video: Cancer Detection with ML -->
+  <div style="background:#f4f4f4;padding:80px 0;" id="video">
+    <div class="section">
+      <div class="section-eyebrow">Multimedia</div>
+      <h2>🧬 IA contra el Cáncer: Machine Learning en acción</h2>
+      <p>
+        Un microscopio potenciado con inteligencia artificial y realidad aumentada que detecta
+        células cancerosas en tiempo real — así es como el Machine Learning está salvando vidas.
+      </p>
+      <div style="max-width:800px;margin:0 auto;background:#161616;padding:24px;border-radius:4px;">
+        <video controls style="width:100%;display:block;aspect-ratio:16/9;background:#000;" preload="metadata">
+          <source src="ML-MEDICINA.mp4" type="video/mp4">
+          Tu navegador no soporta video.
+        </video>
+        <div style="margin-top:20px;padding:16px;background:#262626;border-radius:4px;">
+          <p style="color:#78a9ff;font-weight:600;font-size:0.875rem;margin-bottom:8px;">🎧 Audio traducido al español</p>
+          <audio controls style="width:100%;" preload="none">
+            <source src="ML-MEDICINA-TRADUCIDO.mp3" type="audio/mpeg">
+            Tu navegador no soporta audio.
+          </audio>
+          <p style="color:#8d8d8d;font-size:0.75rem;margin-top:8px;">
+            Transcripción disponible en <a href="transcripcion_traducida.txt" target="_blank" style="color:#78a9ff;">transcripcion_traducida.txt</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <h5>ML en Medicina</h5>
+        <p style="font-size:0.8rem;color:#8d8d8d;">
+          Proyecto académico inspirado en IBM y centrado en la aplicación de Machine
+          Learning para transformar la atención médica global.
+        </p>
+      </div>
+      <div>
+        <h5>Aplicaciones</h5>
+        <a href="#">Diagnóstico por imagen</a>
+        <a href="#">Medicina personalizada</a>
+        <a href="#">Descubrimiento de fármacos</a>
+      </div>
+      <div>
+        <h5>Recursos</h5>
+        <a href="#">Publicaciones</a>
+        <a href="#">Datasets</a>
+        <a href="#">Tutoriales</a>
+      </div>
+      <div>
+        <h5>Acerca de</h5>
+        <a href="#">El proyecto</a>
+        <a href="#">Contacto</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 ML-PA4. Todos los derechos reservados.</span>
+      <span>Inspirado en <a href="https://www.ibm.com/mx-es/products/ai-coding-agent?lnk=flatitem" target="_blank" style="display:inline;">IBM AI Coding Agent</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>
